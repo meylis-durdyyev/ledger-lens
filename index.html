@@ -13,26 +13,34 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to dashboard</a>
-  <header class="top"><div class="shell nav">
-    <a class="brand" href="./"><span aria-hidden="true">▥</span> Ledger Lens</a>
-    <a href="#ledger">Transactions</a><a href="#audit">Import audit</a>
-  </div></header>
+  <aside class="sidebar">
+    <a class="brand" href="./"><span aria-hidden="true">▥</span><strong>Ledger Lens</strong></a>
+    <nav aria-label="Dashboard">
+      <a href="#main" aria-current="location"><span aria-hidden="true">◫</span> Overview</a>
+      <a href="#ledger"><span aria-hidden="true">≡</span> Transactions</a>
+      <a href="#audit"><span aria-hidden="true">◎</span> Import audit</a>
+    </nav>
+    <a class="source" href="https://github.com/meylis-durdyyev/ledger-lens">GitHub repository ↗</a>
+  </aside>
   <main id="main" class="shell">
     <section class="intro" data-enter>
-      <div><p class="eyebrow">PERSONAL FINANCE / RON</p><h1>Spending overview</h1>
-      <p class="muted" id="dataset">Loading sample ledger…</p></div>
+      <div><p class="eyebrow" id="dataset">Loading sample ledger…</p><h1>Spending overview</h1></div>
       <label class="period">Statement month<select id="month"></select></label>
     </section>
     <p id="status" role="status"></p>
     <section class="metrics" aria-label="Monthly totals">
-      <article class="card"><h2>Net spending</h2><strong id="spending">—</strong><small id="comparison"></small></article>
+      <article class="card metric-primary"><h2>Net spending</h2><strong id="spending">—</strong><small id="comparison"></small></article>
       <article class="card"><h2>Income</h2><strong id="income">—</strong><small>Excludes account transfers</small></article>
       <article class="card"><h2>Statement differences</h2><strong id="difference">—</strong><small id="matched"></small></article>
     </section>
-    <section class="panels" aria-label="Spending breakdown and balances">
-      <article class="card"><h2>Spending by category</h2><p class="muted">Select a category to inspect its transactions.</p><div id="categories"></div></article>
-      <article class="card reconcile"><h2>Statement reconciliation</h2><p class="muted">Opening balance + ledger movement = closing balance.</p><div id="balances"></div></article>
+    <section class="panels" aria-label="Spending breakdown">
+      <article class="card trend"><h2>Income and spending</h2>
+        <div class="legend"><span>Income</span><span>Net spending</span></div>
+        <div id="trend" aria-label="Monthly totals. Select a month to filter the dashboard."></div>
+      </article>
+      <article class="card category-card"><h2>Spending by category</h2><p class="muted">Select a category to see its transactions.</p><div id="categories"></div></article>
     </section>
+    <section class="card reconcile"><h2>Statement reconciliation</h2><p class="muted">Opening balance + ledger movement = closing balance.</p><div id="balances"></div></section>
     <section class="card table-card" id="ledger">
       <div class="section-head"><div><h2>Transactions</h2><p class="muted" id="ledger-note"></p></div>
         <label>Category<select id="filter"><option value="">All categories</option></select></label></div>

@@ -15,9 +15,50 @@ function element(tag, value) {
   return node;
 }
 
+function renderTrend(month) {
+  const periods = new Map();
+  for (const row of ledger.transactions) {
+    const key = row.date.slice(0, 7);
+    if (!periods.has(key)) periods.set(key, { income: 0, spend: 0 });
+    const sums = periods.get(key);
+    if (row.kind === "income") sums.income += row.amount;
+    if (isSpending(row)) sums.spend -= row.amount;
+  }
+  const points = [...periods].sort(([a], [b]) => a.localeCompare(b)).slice(-6);
+  const ceiling = Math.max(1, ...points.flatMap(([, item]) => [item.income, Math.abs(item.spend)]));
+  const signed = points.some(([, item]) => item.spend < 0);
+  byId("trend").classList.toggle("signed-trend", signed);
+  byId("trend").replaceChildren(...points.map(([key, sums]) => {
+    const button = element("button");
+    button.className = "trend-month";
+    button.setAttribute("aria-pressed", String(key === month));
+    const details = `${prettyMonth(key)} · Income ${fmt(sums.income)} · Net spending ${fmt(sums.spend)}`;
+    button.setAttribute("aria-label", details);
+    button.title = details;
+    const plot = element("span");
+    plot.className = "plot";
+    for (const [type, value] of Object.entries(sums)) {
+      const bar = element("span");
+      bar.className = `column ${type}${value < 0 ? " negative" : ""}`;
+      bar.style.setProperty("--size", `${Math.abs(value) / ceiling * 100}%`);
+      plot.append(bar);
+    }
+    const label = element("span", prettyMonth(key).slice(0, 3));
+    label.className = "month-label";
+    button.append(plot, label);
+    button.addEventListener("click", () => {
+      byId("month").value = key;
+      render();
+      byId("trend").querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    });
+    return button;
+  }));
+}
+
 function render() {
   const month = byId("month").value;
   if (!month) return;
+  renderTrend(month);
   const rows = ledger.transactions.filter((item) => item.date.startsWith(month));
   const spend = -total(rows.filter(isSpending));
   const earlier = new Date(month + "-01T00:00:00Z");
