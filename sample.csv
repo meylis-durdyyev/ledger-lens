@@ -1,0 +1,5 @@
+account,reference,date,merchant,category,amount,kind,related
+Everyday,LN-0085,2026-11-16,Coffee Corner,Dining,-4.50,purchase,
+Everyday,LN-0084,2026-11-16,Coffee Corner,Dining,-4.50,purchase,
+Everyday,LN-0083,2026-11-04,eMAG refund,Shopping,189.90,refund,LN-0082
+Everyday,LN-0999,2026-11-18,Local market,Groceries,unknown,purchase,
