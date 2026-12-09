@@ -6,10 +6,10 @@
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
   <meta name="description" content="Inspect spending, review import exceptions and reconcile statements.">
-  <meta name="theme-color" content="#172c25">
+  <meta name="theme-color" content="#14213e">
   <title>Ledger Lens · Spending audit</title>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="app.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="app.js?v=3"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to dashboard</a>
@@ -29,20 +29,20 @@
     </section>
     <p id="status" role="status"></p>
     <section class="metrics" aria-label="Monthly totals">
-      <article class="card metric-primary"><h2>Net spending</h2><strong id="spending">—</strong><small id="comparison"></small></article>
+      <article class="card metric-primary"><h2>Net spending</h2><strong id="spending">—</strong><span id="delta" class="delta" hidden></span><small id="comparison"></small></article>
       <article class="card"><h2>Income</h2><strong id="income">—</strong><small>Excludes account transfers</small></article>
       <article class="card"><h2>Statement differences</h2><strong id="difference">—</strong><small id="matched"></small></article>
     </section>
     <section class="panels" aria-label="Spending breakdown">
       <article class="card trend"><h2>Income and spending</h2>
         <div class="legend"><span>Income</span><span>Net spending</span></div>
-        <div id="trend" aria-label="Monthly totals. Select a month to filter the dashboard."></div>
+        <div class="trend-chart"><div class="chart-axis" aria-hidden="true"><span>RON</span><div id="ticks"></div></div><div id="trend" aria-label="Monthly totals. Select a month to filter the dashboard."></div></div><p id="trend-detail" class="trend-detail"></p>
       </article>
       <article class="card category-card"><h2>Spending by category</h2><p class="muted">Select a category to see its transactions.</p><div id="categories"></div></article>
     </section>
     <section class="card reconcile"><h2>Statement reconciliation</h2><p class="muted">Opening balance + ledger movement = closing balance.</p><div id="balances"></div></section>
     <section class="card table-card" id="ledger">
-      <div class="section-head"><div><h2>Transactions</h2><p class="muted" id="ledger-note"></p></div>
+      <div class="section-head"><div><h2 id="ledger-heading" tabindex="-1">Transactions</h2><div class="filter-summary"><p class="muted" id="ledger-note" role="status"></p><button id="clear-filter" type="button" hidden>Clear filter</button></div></div>
         <label>Category<select id="filter"><option value="">All categories</option></select></label></div>
       <div class="table-wrap"><table><thead><tr><th>Date</th><th>Transaction</th><th>Category</th><th>Account</th><th>Amount</th><th>Audit trail</th></tr></thead><tbody id="rows"></tbody></table></div>
     </section>
@@ -54,6 +54,6 @@
     </section>
   </main>
   <footer class="shell">Ledger Lens <span>Sample financial records are fictional.</span></footer>
-  <dialog id="detail"><div class="section-head"><h2>Transaction audit</h2><form method="dialog"><button>Close</button></form></div><dl id="detail-fields"></dl></dialog>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="section-head"><div><p class="eyebrow">Transaction audit</p><h2 id="detail-title"></h2></div><form method="dialog"><button>Close</button></form></div><p id="detail-amount"></p><ol id="refund-history" aria-label="Purchase and refund history" hidden></ol><dl id="detail-fields"></dl></dialog>
 </body>
 </html>
